@@ -8,8 +8,15 @@ You can as many branches you want, but remember that if it's not on ```release``
 
 ## Creating a config file ##
 After your created your ```release``` branch, you need to create a settings file that will contain all of your plugin's metadata.  
-Create a file and call it ```settings.json``` and fill it in according to the following template.  
-__TODO__ : Add a template JSON settings file with the parameters : name, author, description, version, id.
+Create a file and call it ```settings.json``` and fill it in according to the following template :
+```
+{
+     "name" : "<plugin_name>",
+     "author" : "<your_name_or_alias>",
+     "version" : "<plugin_version>",
+     "description" : "<plugin_description>"
+}
+```
 
 ## Source Code ##
 Create a file called ```main.js```, this file is the file that will be executed. In this file you are free to use the SkyX api.  
