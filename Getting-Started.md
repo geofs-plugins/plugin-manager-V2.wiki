@@ -8,20 +8,32 @@ You can as many branches you want, but remember that if it's not on ```release``
 
 ## Creating a config file ##
 After your created your ```release``` branch, you need to create a settings file that will contain all of your plugin's metadata.  
-Create a file and call it ```settings.json``` and fill it in according to the following template :
+Create a file and call it ```main.js``` and fill it in according to the following template :
 ```
-{
-     "name" : "<plugin_name>",
-     "author" : "<your_name_or_alias>",
-     "version" : "<plugin_version>",
-     "description" : "<plugin_description>"
-}
+(function(ext) {
+	ext.name = "My Awesome First Extension!";
+	ext.version = "0.1";
+	ext.author = "Yotam Salmon";
+	
+	ext.load = function(geofs, skyx) {
+		// For loading the extension
+	};
+
+	ext.loop = function(geofs, skyx) {
+		// For performing a repetitive task 
+	};
+
+	ext.dispose = function(geofs, skyx) {
+		// For folding the extension
+	};
+	
+	return ext;
+})({});
 ```
 
+
 ## Source Code ##
-Create a file called ```main.js```, this file is the file that will be executed. In this file you are free to use the SkyX api.  
-You might also want to use several source files in your plugin, to keep it organized, you can do that by adding a ```source``` parameter and pass it a list of strings, who represent the names of your source files.  
-All of those source files have to be at the same directory as the settings file. The source files will be loaded according to the order of the list.
+Your main source code file is ```main.js```. If you want to divide your source code into several files than add a ```source``` parameter to ```main.js``` and pass that parameter a list of source file names, which will be loaded according to the order of the list.
 
 ## Advanced settings ##
 If your file depends on some other SkyX plugins, you can add a ```dependencies``` parameter to your settings file. Then specify a list of SkyX plugins that you wish to use in your plugin and we will take care of the rest 😄 .  
